@@ -1,6 +1,6 @@
 # Maintainer guide
 
-The NextLease 2.0.1 source is public for inspection. You may build the desktop app for a 14-day evaluation or for your firm’s own operations under its annual binary license. The release instructions are for authorized maintainers. Commercial source use beyond the permitted local build, embedding, redistribution, resale, and white-label rights are negotiated separately in writing with Nexttek Solution LLC. [Current license terms](../LICENSE) · [Commercial licensing inquiries](https://nexttek.io)
+The NextLease 2.0.1 source is public for inspection. You may build the desktop app for a 14-day evaluation or for your firm’s own operations under its annual binary license. The release instructions are for authorized maintainers. Commercial source use beyond the permitted local build, embedding, redistribution, resale, and white-label rights are negotiated separately in writing with Nexttek Solutions LLC. [Current license terms](../LICENSE) · [Commercial licensing inquiries](https://nexttek.io)
 
 The public 2.0.0 revision retains its MIT terms. Preserve its original license notice in release packages. [Public 2.0.0 revision](https://github.com/itfidele/nextlease/tree/a9b3162d7ec1eef196b10ab094c36b37c63e7bc0) · [2.0.0 MIT notice](../licenses/NextLease-2.0.0-MIT.txt)
 

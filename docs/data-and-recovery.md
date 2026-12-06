@@ -53,7 +53,7 @@ Keystone Electron v1 records convert to the current schema, with money stored in
 
 ## Trial and activation
 
-The NextLease 2.0.1 desktop trial starts on first launch and lasts 14 days. Nexttek Solution LLC licenses the desktop binary annually per firm for its own operations. The same terms cover a local build from the public source. Contact Nexttek about the trial or a commercial license. [Contact Nexttek](https://nexttek.io) · [Current license terms](../LICENSE)
+The NextLease 2.0.1 desktop trial starts on first launch and lasts 14 days. Nexttek Solutions LLC licenses the desktop binary annually per firm for its own operations. The same terms cover a local build from the public source. Contact Nexttek about the trial or a commercial license. [Contact Nexttek](https://nexttek.io) · [Current license terms](../LICENSE)
 
 To activate a trial or expired installation, open **Settings → License**, paste the complete key, and select **Activate**. NextLease verifies the key offline. It accepts current `NXL-` keys and valid `KPM-` keys issued for Keystone PM. Settings displays the licensed firm, plan, seats and expiration. Use **View license terms** on this card or **Help → Software License…** to read the agreement offline.
 

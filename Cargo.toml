@@ -2,7 +2,7 @@
 name = "nextlease"
 version = "2.0.1"
 description = "NextLease: offline desktop property management with owner accounting, by Nexttek"
-authors = ["Nexttek Intelligence LLC"]
+authors = ["Fidele Kirezi Cyisa", "Nexttek Solutions LLC"]
 license-file = "LICENSE"
 homepage = "https://nexttek.io"
 edition = "2021"
@@ -54,8 +54,8 @@ opt-level = 2
 [package.metadata.packager]
 product-name = "NextLease"
 identifier = "io.nexttek.nextlease"
-publisher = "Nexttek Solution LLC"
-copyright = "Copyright © 2026 Nexttek Solution LLC"
+publisher = "Nexttek Solutions LLC"
+copyright = "Copyright © 2026 Nexttek Solutions LLC"
 binaries = [{ path = "nextlease", main = true }]
 resources = ["LICENSE", "licenses"]
 icons = ["assets/icons/32x32.png", "assets/icons/128x128.png", "assets/icons/128x128@2x.png", "assets/icons/NextLease.icns"]

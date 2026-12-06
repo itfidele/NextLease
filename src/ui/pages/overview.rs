@@ -328,7 +328,7 @@ impl Workspace {
                     .child(div().mt(px(14.)).text_size(px(14.)).line_height(px(21.)).text_color(hexa(0xffffff, 0.82)).child("Rent, residents, maintenance and owner accounting in one place, on your own computer. No server, no subscription portal, no PhD required."))
                     .child(points)
                     .child(div().flex_1())
-                    .child(div().text_size(px(11.5)).text_color(hexa(0xffffff, 0.72)).child(format!("NextLease {} · by Nexttek Intelligence", env!("CARGO_PKG_VERSION")))),
+                    .child(div().text_size(px(11.5)).text_color(hexa(0xffffff, 0.72)).child(format!("NextLease {} · by Nexttek Solutions LLC", env!("CARGO_PKG_VERSION")))),
             )
             .child(
                 div()

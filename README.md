@@ -24,7 +24,7 @@
 
 ## Why NextLease
 
-NextLease keeps a unit’s lease, resident ledger, inspections, and work orders together. When an owner asks about a repair on their statement, you can trace the charge back to the vendor bill and its payment in the bank register. Built by Nexttek Intelligence LLC in Rust with GPUI, the app stores the portfolio on your computer. [Accounting and month-end](docs/accounting.md) · [Backups and recovery](docs/data-and-recovery.md)
+NextLease keeps a unit’s lease, resident ledger, inspections, and work orders together. When an owner asks about a repair on their statement, you can trace the charge back to the vendor bill and its payment in the bank register. Built by Fidele Kirezi Cyisa at Nexttek Solutions LLC in Rust with GPUI, the app stores the portfolio on your computer. [Accounting and month-end](docs/accounting.md) · [Backups and recovery](docs/data-and-recovery.md)
 
 ## Screenshots
 
@@ -56,9 +56,9 @@ NextLease is designed for **one operator per installation** with one portfolio c
 
 ## Trial and commercial licensing
 
-**NextLease 2.0.1 is proprietary software licensed by Nexttek Solution LLC.** After the 14-day evaluation, a firm can obtain an annual license to use the desktop binary for its own operations, including a copy it builds from the public source. Firm activation keys are verified offline. [Current license terms](LICENSE) · [How to activate](docs/data-and-recovery.md#trial-and-activation)
+**NextLease 2.0.1 is proprietary software licensed by Nexttek Solutions LLC.** After the 14-day evaluation, a firm can obtain an annual license to use the desktop binary for its own operations, including a copy it builds from the public source. Firm activation keys are verified offline. [Current license terms](LICENSE) · [How to activate](docs/data-and-recovery.md#trial-and-activation)
 
-Commercial use of the source beyond those permissions, embedding NextLease in another product, redistribution, resale, and white-label use require a separate written agreement with Nexttek Solution LLC. [Commercial licensing inquiries](https://nexttek.io)
+Commercial use of the source beyond those permissions, embedding NextLease in another product, redistribution, resale, and white-label use require a separate written agreement with Nexttek Solutions LLC. [Commercial licensing inquiries](https://nexttek.io)
 
 NextLease **2.0.0** was published under the MIT License. The MIT grant continues to apply to the code and documentation released at that revision. [Historical public revision](https://github.com/itfidele/nextlease/tree/a9b3162d7ec1eef196b10ab094c36b37c63e7bc0) · [Preserved 2.0.0 license](licenses/NextLease-2.0.0-MIT.txt)
 
@@ -66,4 +66,4 @@ NextLease **2.0.0** was published under the MIT License. The MIT grant continues
 
 In the app, choose **Help → Nexttek Support**. For a bug report, include your operating system, NextLease version, and steps to reproduce it using the sample portfolio. [Contact Nexttek](https://nexttek.io)
 
-Copyright © 2026 Nexttek Solution LLC. Third-party crates and bundled icons retain their respective licenses.
+Copyright © 2026 Nexttek Solutions LLC. Third-party crates and bundled icons retain their respective licenses.
