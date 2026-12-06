@@ -62,16 +62,25 @@ cargo test --locked --lib render_samples -- --ignored
 
 ## Capture the interface
 
+For the README image, capture the full macOS window in dark mode. From the project root, launch NextLease with a dedicated sample portfolio directory.
+
+```sh
+NEXTLEASE_DATA_DIR="$PWD/target/readme-portfolio" NEXTLEASE_APPEARANCE=dark \
+cargo run --locked --bin nextlease
+```
+
+Choose **Open sample portfolio** on first launch and wait for the confirmation to disappear. With NextLease frontmost, press **Shift-Command-4**, press **Space**, then **Option-click** the window. This captures the native red, yellow, and green controls and omits the surrounding shadow. Save the PNG as `docs/images/overview.png`.
+
 The optional screenshot tour opens the app, loads sample records, and performs a few transactions. Give it a dedicated portfolio directory. This example runs in a macOS or Linux shell and writes PNGs to `target/doc-screens/`.
 
 ```sh
 NEXTLEASE_DATA_DIR="$PWD/target/tour-portfolio" \
 NEXTLEASE_SCREENSHOT_DIR="$PWD/target/doc-screens" \
-NEXTLEASE_APPEARANCE=light NEXTLEASE_NO_OPEN=1 \
+NEXTLEASE_APPEARANCE=dark NEXTLEASE_NO_OPEN=1 \
 cargo run --locked --features screenshots --bin nextlease
 ```
 
-Use `NEXTLEASE_APPEARANCE=dark` for the dark theme. The [tour source](../src/ui/tour.rs) lists the screens and their filenames. For example, `01-overview.png` shows the sample portfolio dashboard.
+The tour captures the app’s content area. The [tour source](../src/ui/tour.rs) lists the screens and their filenames.
 
 ## Distribution and signing
 

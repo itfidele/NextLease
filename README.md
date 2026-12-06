@@ -6,7 +6,7 @@ Built by Nexttek Intelligence LLC in Rust with GPUI. The portfolio lives on your
 
 [Run from source](#run-from-source) · [User guide](docs/user-guide.md) · [Accounting and month-end](docs/accounting.md) · [Backups and recovery](docs/data-and-recovery.md)
 
-![NextLease Overview showing occupancy, rent billed and collected, expiring leases, and open work orders in the 12-unit sample portfolio](docs/images/overview.png)
+![NextLease in dark mode on macOS, showing the window controls, rent collections, expiring leases, and open work orders for the 12-unit sample portfolio](docs/images/overview.png)
 
 ## Run from source
 
