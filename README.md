@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="Cargo.toml"><img src="https://img.shields.io/badge/version-2.0.0-5965d9" alt="Version 2.0.0"></a>
-  <a href="docs/development.md#build-environment"><img src="https://img.shields.io/badge/Rust-1.100%2B-b45c31" alt="Rust 1.100 or later"></a>
+  <a href="#trial-and-commercial-licensing"><img src="https://img.shields.io/badge/version-2.0.1-5965d9" alt="Version 2.0.1"></a>
+  <a href="#get-started"><img src="https://img.shields.io/badge/trial-14_days-b45c31" alt="14-day trial"></a>
   <a href="docs/data-and-recovery.md"><img src="https://img.shields.io/badge/storage-local-287b70" alt="Local data storage"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-586171" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-586171" alt="Proprietary license"></a>
 </p>
 
 <p align="center">
   <a href="#why-nextlease">Why NextLease</a> ·
   <a href="#screenshots">Screenshots</a> ·
-  <a href="#run-from-source">Get started</a> ·
+  <a href="#get-started">Get started</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
-  <a href="#feedback">Feedback</a>
+  <a href="#trial-and-commercial-licensing">Licensing</a>
 </p>
 
 ## Why NextLease
@@ -32,17 +32,15 @@ NextLease keeps a unit’s lease, resident ledger, inspections, and work orders 
 
 The sample portfolio has 10 of 12 units leased, $8,820 collected this month, and four open work orders. Choose **Open sample portfolio** on first launch to explore these screens.
 
-## Run from source
+## Get started
 
-1. Download or clone the source and open a terminal in the folder containing `Cargo.toml`.
-2. Install Rust **1.100 or later** with Cargo and the native build tools for your operating system. On macOS, install the Xcode command-line tools. [Rust installation](https://rust-lang.org/tools/install/) · [Platform build notes](docs/development.md#build-environment)
-3. Start the desktop app.
+You can inspect the public source and build the app locally for a **14-day evaluation**. The trial starts when you first launch the desktop app. With Rust 1.100 or later and the native build tools installed, run the following from the project root. [Build prerequisites](docs/development.md#build-environment) · [Trial and licensing inquiries](https://nexttek.io)
 
-   ```sh
-   cargo run --locked --bin nextlease
-   ```
+```sh
+cargo run --locked --bin nextlease
+```
 
-The first build downloads and compiles dependencies. On a fresh installation, choose **Open sample portfolio** to explore 12 units across three properties. Try **Overview → Residents who owe → Record payment** and open the resulting receipt. When you’re ready, **Start my real portfolio** clears the sample and returns to setup. To begin with your own records immediately, choose **Create portfolio** or **Import rent roll** on the welcome screen.
+On first launch, choose **Open sample portfolio** to explore 12 units across three properties. Try **Overview → Residents who owe → Record payment** and open the resulting receipt. **Start my real portfolio** clears the sample and returns to setup. To begin with your own records immediately, choose **Create portfolio** or **Import rent roll** on the welcome screen. [Portfolio manager’s guide](docs/user-guide.md)
 
 ## What you can do
 
@@ -56,22 +54,16 @@ The first build downloads and compiles dependencies. On a fresh installation, ch
 
 NextLease is designed for **one operator per installation** with one portfolio currency. Payments and payouts are recorded after money moves through your usual payment channel. The desktop app has no shared live database or resident payment portal.
 
-## Contributing
+## Trial and commercial licensing
 
-Run the test suite from the project root.
+**NextLease 2.0.1 is proprietary software licensed by Nexttek Solution LLC.** After the 14-day evaluation, a firm can obtain an annual license to use the desktop binary for its own operations, including a copy it builds from the public source. Firm activation keys are verified offline. [Current license terms](LICENSE) · [How to activate](docs/data-and-recovery.md#trial-and-activation)
 
-```sh
-cargo test --locked
-```
+Commercial use of the source beyond those permissions, embedding NextLease in another product, redistribution, resale, and white-label use require a separate written agreement with Nexttek Solution LLC. [Commercial licensing inquiries](https://nexttek.io)
 
-The acceptance test follows one portfolio from spreadsheet import to owner statement, then restores its records and a signed lease on a second installation. For a change to calculations or saved data, include a small example that shows the expected result. For a UI change, use the sample portfolio when sharing screenshots. [Acceptance test](tests/acceptance.rs) · [Contributor guide and code map](docs/development.md)
+NextLease **2.0.0** was published under the MIT License. The MIT grant continues to apply to the code and documentation released at that revision. [Historical public revision](https://github.com/itfidele/nextlease/tree/a9b3162d7ec1eef196b10ab094c36b37c63e7bc0) · [Preserved 2.0.0 license](licenses/NextLease-2.0.0-MIT.txt)
 
-## Feedback
+## Support
 
-For a bug report, include your operating system, the NextLease version, and the steps to reproduce the issue with the sample portfolio. For a feature request, describe the property-management task you’re trying to complete. [NextLease issues](https://github.com/itfidele/nextlease/issues)
+In the app, choose **Help → Nexttek Support**. For a bug report, include your operating system, NextLease version, and steps to reproduce it using the sample portfolio. [Contact Nexttek](https://nexttek.io)
 
-## License and desktop activation
-
-The MIT license covers this source and its documentation. The desktop application as built includes a **14-day trial** and verifies firm activation keys offline. When the trial ends, saved records remain available to view, export, and back up. Valid Keystone PM keys also work in NextLease. [License text](LICENSE) · [Trial and activation](docs/data-and-recovery.md#trial-and-activation)
-
-Copyright © 2026 Fidele Kirezi Cyisa. Third-party crates and bundled icons retain their respective licenses.
+Copyright © 2026 Nexttek Solution LLC. Third-party crates and bundled icons retain their respective licenses.

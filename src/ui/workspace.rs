@@ -2,7 +2,7 @@
 use super::form::{self, FormModal, Opt, SelectBox};
 use super::kit::*;
 use super::theme::{hex, pal};
-use super::{BackUp, Dismiss, GoBack, OpenDataFolder, OpenSearch, OpenSettings, RecordPayment};
+use super::{open_license_terms, BackUp, Dismiss, GoBack, LicenseTerms, OpenDataFolder, OpenSearch, OpenSettings, RecordPayment};
 use crate::core::dates::*;
 use crate::core::license::{self, LicenseMode};
 use crate::core::store::Store;
@@ -1369,6 +1369,7 @@ impl Render for Workspace {
                 }
             }))
             .on_action(cx.listener(|this, _: &OpenSettings, window, cx| this.go(Route::Settings, window, cx)))
+            .on_action(cx.listener(|_, _: &LicenseTerms, window, cx| open_license_terms(window, cx)))
             .on_action(cx.listener(|this, _: &BackUp, window, cx| this.backup_now(window, cx)))
             .on_action(cx.listener(|this, _: &OpenDataFolder, _, cx| {
                 let dir = this.store.dir.clone();

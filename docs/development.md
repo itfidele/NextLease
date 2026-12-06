@@ -1,6 +1,10 @@
-# Working on NextLease
+# Maintainer guide
 
-Run commands from the directory containing `Cargo.toml`. The `nextlease` binary launches the desktop app. Its business logic is also available as a Rust library, which lets the accounting and storage tests run without opening a window.
+The NextLease 2.0.1 source is public for inspection. You may build the desktop app for a 14-day evaluation or for your firm’s own operations under its annual binary license. The release instructions are for authorized maintainers. Commercial source use beyond the permitted local build, embedding, redistribution, resale, and white-label rights are negotiated separately in writing with Nexttek Solution LLC. [Current license terms](../LICENSE) · [Commercial licensing inquiries](https://nexttek.io)
+
+The public 2.0.0 revision retains its MIT terms. Preserve its original license notice in release packages. [Public 2.0.0 revision](https://github.com/itfidele/nextlease/tree/a9b3162d7ec1eef196b10ab094c36b37c63e7bc0) · [2.0.0 MIT notice](../licenses/NextLease-2.0.0-MIT.txt)
+
+Run commands from the root of the checkout. The `nextlease` binary launches the desktop app. The accounting and storage tests exercise its Rust library without opening a window.
 
 ## Build environment
 
@@ -84,13 +88,7 @@ The tour captures the app’s content area. The [tour source](../src/ui/tour.rs)
 
 ## Distribution and signing
 
-For a local installation, build the `nextlease` release binary. Maintainers preparing installers can use the icons and `cargo-packager` settings in [Cargo.toml](../Cargo.toml). The package also defines an issuer-only executable. Before using automatic packaging, set the following field under `[package.metadata.packager]` in the release checkout so only the desktop app is selected.
-
-```toml
-binaries = [{ path = "nextlease", main = true }]
-```
-
-With that selection in place, build the release binary, install the packaging tool, and create the package on the target operating system.
+For an authorized binary release, build the `nextlease` executable, install the packaging tool, and create the package on the target operating system. The packager configuration selects the desktop application and includes the proprietary license and the historical 2.0.0 notice. [Package metadata](../Cargo.toml)
 
 ```sh
 cargo build --locked --release --bin nextlease
@@ -98,19 +96,10 @@ cargo install cargo-packager --locked
 cargo packager --release
 ```
 
-The manifest sets the output directory to `target/release/packages/`. Check the resulting package contents before distribution. For a public Windows release, supply a Windows icon and sign the installer. For a public macOS release, sign and notarize the app. If an offline packager run reports that it could not detect the configuration, run `cargo metadata --offline --format-version 1` to identify any crate missing from the local cache.
+The manifest sets the output directory to `target/release/packages/`. Inspect each package for the desktop app, the current `LICENSE`, and the `licenses/` folder with the historical MIT and third-party notices. Check the transitive dependencies and native libraries shipped for the target and include their required notices. Keep the issuer executable, private signing key, and issuance log outside customer packages. For Windows, supply a Windows icon and sign the installer. For macOS, sign and notarize the app. If an offline packager run reports that it could not detect the configuration, run `cargo metadata --offline --format-version 1` to identify any crate missing from the local cache. [Third-party notices](../licenses/THIRD-PARTY.txt)
 
-### Activation keys for distributors
+### Firm activation
 
-The app verifies firm activation keys with an embedded Ed25519 public key. A user or contributor can build and test NextLease with the checked-in public key. The issuer utility is a separate binary for distributors who manage their own signing key. [License verifier](../src/core/license.rs) · [Issuer utility](../src/bin/keygen.rs)
-
-For a new independent distribution, the issuer’s `init` command creates a private key, updates the embedded public key, and requires a rebuild. For an existing distribution, retain the original signing key so issued keys continue to work. Store the private key and the issuance log outside public source archives and installer contents. The default `keys/` folder is ignored by Git.
-
-Once an issuer has its signing key configured, these are the commands for issuing and verifying a firm’s key. Replace the quoted placeholder in the second command with the complete issued key.
-
-```sh
-cargo run --locked --bin nextlease-keygen -- issue --firm "Example Property Group" --seats 1 --months 12 --plan pro
-cargo run --locked --bin nextlease-keygen -- verify "NXL-…"
-```
+The desktop trial runs for 14 days. The app verifies firm activation keys offline with an embedded Ed25519 public key. Authorized maintainers can build and run tests with that public key. The separate `nextlease-keygen` binary is reserved for the authorized issuer. [License verifier](../src/core/license.rs)
 
 For everyday activation inside the app, see [Trial and activation](data-and-recovery.md#trial-and-activation). Return to the [project README](../README.md).

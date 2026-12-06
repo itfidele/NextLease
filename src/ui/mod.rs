@@ -8,9 +8,16 @@ pub mod theme;
 pub mod tour;
 pub mod workspace;
 
+use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
-actions!(nextlease, [Quit, OpenSearch, RecordPayment, OpenSettings, BackUp, OpenDataFolder, Dismiss, GoBack, Support]);
+actions!(nextlease, [Quit, OpenSearch, RecordPayment, OpenSettings, LicenseTerms, BackUp, OpenDataFolder, Dismiss, GoBack, Support]);
+
+fn open_license_terms(window: &mut Window, cx: &mut App) {
+    window.open_dialog(cx, |dialog, _, _| {
+        dialog.title("Software license").w(px(720.)).child(include_str!("../../LICENSE"))
+    });
+}
 
 pub fn run() {
     let application = gpui_kit::application().with_assets(assets::AppAssets);
@@ -42,7 +49,10 @@ pub fn run() {
                 MenuItem::action("Back Up Data…", BackUp),
                 MenuItem::action("Open Data Folder", OpenDataFolder),
             ]),
-            Menu::new("Help").items([MenuItem::action("Nexttek Support", Support)]),
+            Menu::new("Help").items([
+                MenuItem::action("Software License…", LicenseTerms),
+                MenuItem::action("Nexttek Support", Support),
+            ]),
         ]);
         cx.on_window_closed(|cx, _| {
             if cx.windows().is_empty() {

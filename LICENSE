@@ -1,21 +1,83 @@
-MIT License
+NextLease Commercial License
+Version 2.0.1
+Copyright (c) 2026 Nexttek Solution LLC. All rights reserved except as granted below.
 
-Copyright (c) 2026 Fidele Kirezi Cyisa
+1. Scope and prior releases
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Nexttek Solution LLC (the Licensor) offers these terms for the NextLease
+desktop application, its source code, and its accompanying documentation
+(the Software) distributed with this license. A firm may be a business
+or an individual operating a property-management business.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+NextLease 2.0.0 was published under the MIT License. Anyone may continue
+to exercise the MIT permissions for the code and documentation covered
+by that release, including use, modification and redistribution subject
+to the MIT notice requirement. The historical license is reproduced in
+licenses/NextLease-2.0.0-MIT.txt. Its public source snapshot is commit
+a9b3162d7ec1eef196b10ab094c36b37c63e7bc0 in itfidele/nextlease on GitHub.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Public inspection and evaluation
+
+You may view the public source, keep a personal or internal copy for
+inspection, and read and share links to the documentation. You may also
+exercise the rights GitHub's terms give its users to view and fork a
+public repository on that service.
+
+You may build, install and run the Software for one evaluation period
+of 14 days beginning on first launch. The evaluation is for deciding
+whether to purchase a firm license. Reinstalling, rebuilding or moving
+the Software does not start another evaluation for the same firm.
+
+3. Paid firm license
+
+Upon payment of the agreed fee, the Licensor grants the firm identified
+in the order a nonexclusive license to build or install and run the
+Software for its internal property-management operations during the
+annual term. This includes managing properties on behalf of the firm's
+clients and providing those clients with statements and other reports.
+The firm may allow its personnel to use the Software on its behalf
+within the seat count and term specified in its order. It may make
+backup copies and move an installation to a replacement computer.
+
+Fees, authorized seats, and the start and end dates are set out in the
+order. Renewal requires an agreement for another term. A separate
+written agreement with the Licensor controls to the extent its terms
+differ. Existing customers retain the rights in their existing orders.
+
+4. Reuse and distribution
+
+The public source, trial and paid firm license grant only the rights
+described above. Using protected NextLease code in another product,
+distributing original or modified copies to third parties, sublicensing,
+reselling, white-labeling, or offering the Software itself as a hosted
+service requires a separate written commercial agreement with the
+Licensor. Keep copyright and license notices with permitted copies.
+Use activation keys only for the firm to which they were issued.
+You may not bypass activation or trial limits for unauthorized use.
+These restrictions apply subject to section 1, third-party licenses
+and any rights that applicable law makes non-waivable.
+
+5. Customer records and end of term
+
+The firm and its clients retain their respective rights in their
+records, attachments, exports and reports. At the end of a trial or
+paid term, the firm may continue to use the read-only features to
+view, print, export, back up, restore and recover its data. An active
+paid license is required to resume ordinary business edits. The firm
+may keep and use its exported data and reports after expiry.
+
+6. Third-party materials and warranty
+
+Third-party components, fonts and artwork are governed by their own
+licenses. Rights granted by those licenses continue to apply to those
+materials. See licenses/THIRD-PARTY.txt and the notices supplied with
+the applicable build.
+
+Except as provided in a separate written agreement, the Software is
+provided as is, without express or implied warranties, including
+warranties of merchantability or fitness for a particular purpose,
+to the extent permitted by applicable law. Mandatory legal protections
+remain in effect.
+
+For a firm license or separate source reuse or distribution rights,
+contact Nexttek Support at https://nexttek.io/.

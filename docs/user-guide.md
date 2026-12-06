@@ -2,6 +2,8 @@
 
 Use this guide to open a portfolio, bring over your rent roll, and manage a unit from move-in through turnover. For payment allocation, owner statements, and bank reconciliation, see the [accounting guide](accounting.md). For a move to another computer or a restore, see [data and recovery](data-and-recovery.md).
 
+NextLease 2.0.1 offers a 14-day desktop trial, including when you build the app from its public source. For continued use in your firm, contact Nexttek about an annual binary license from Nexttek Solution LLC. If you already have a firm key, open **Settings → License** to activate it. [Trial and licensing inquiries](https://nexttek.io) · [Activation instructions](data-and-recovery.md#trial-and-activation)
+
 [First launch](#open-your-portfolio) · [CSV import](#import-a-rent-roll) · [Manual setup](#set-up-and-maintain-a-unit-by-hand) · [Find a record](#find-the-right-file) · [Repairs](#track-repairs-and-inspections) · [Move-out](#move-out-a-resident-and-turn-over-the-unit) · [Reports](#hand-off-reports)
 
 ## Open your portfolio
@@ -108,4 +110,4 @@ In **Reports**, choose **CSV** on the export you need. The report cards export t
 | Bookkeeping | **All transactions** covers resident charges, payments, and refunds. **Deposits held** separates amounts required and held. **Vendor payments** summarizes the current year’s payments. |
 | Owner review | **Income by property** covers six months of collections. For the firm-branded monthly statement, open the owner under **Owners** and select the statement month. |
 
-For the month-end sequence, see the [accounting guide](accounting.md). For installation, return to the [NextLease README](../README.md).
+For the month-end sequence, see the [accounting guide](accounting.md). For trial access and commercial terms, see [NextLease licensing](../README.md#trial-and-commercial-licensing).

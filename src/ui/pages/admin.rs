@@ -183,7 +183,8 @@ impl Workspace {
             LicenseMode::Expired { reason } => div().flex().gap(px(8.)).items_center().child(pill("Read-only", Tone::Bad)).child(muted(reason.clone())),
         };
         let licensed = matches!(self.license, LicenseMode::Licensed(_));
-        let license_card = card().child(card_header("License", None, div())).child(
+        let terms = btn("lic-terms", "View license terms").on_click(|_, window, cx| crate::ui::open_license_terms(window, cx));
+        let license_card = card().child(card_header("License", None, terms)).child(
             div().p(px(18.)).flex().flex_col().gap(px(14.)).child(license).when(!licensed, |d| {
                 d.child(div().flex().gap(px(8.)).child(div().flex_1().child(Input::new(&key))).child(btn_primary("lic-activate", "Activate").on_click(cx.listener(move |ws, _, _, cx| {
                     let k = key.read(cx).value().to_string();

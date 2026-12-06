@@ -53,7 +53,9 @@ Keystone Electron v1 records convert to the current schema, with money stored in
 
 ## Trial and activation
 
-The 14-day trial starts on first launch. To activate a trial or expired installation, open **Settings → License**, paste the complete key, and select **Activate**. NextLease verifies the key offline. It accepts current `NXL-` keys and valid `KPM-` keys issued for Keystone PM. Settings displays the licensed firm, plan, seats and expiration.
+The NextLease 2.0.1 desktop trial starts on first launch and lasts 14 days. Nexttek Solution LLC licenses the desktop binary annually per firm for its own operations. The same terms cover a local build from the public source. Contact Nexttek about the trial or a commercial license. [Contact Nexttek](https://nexttek.io) · [Current license terms](../LICENSE)
+
+To activate a trial or expired installation, open **Settings → License**, paste the complete key, and select **Activate**. NextLease verifies the key offline. It accepts current `NXL-` keys and valid `KPM-` keys issued for Keystone PM. Settings displays the licensed firm, plan, seats and expiration. Use **View license terms** on this card or **Help → Software License…** to read the agreement offline.
 
 After the trial or a dated license expires, ordinary edits and automatic rent posting stop. You can still open records, print documents, export reports, and back up or restore a portfolio. Restoring a portable backup uses the destination installation’s license state.
 
@@ -68,4 +70,4 @@ After the trial or a dated license expires, ordinary edits and automatic rent po
 | A license key fails verification | Check the full key against the one issued to your firm and confirm the computer’s date. If it still fails, use **Help → Nexttek Support** and provide the error message. |
 | A portfolio was erased using **Erase all data** | Check for a portable backup, dated snapshots or `nextlease-data.json.before-erase`. The erase operation removes the active records, attempts a pre-erase copy, and leaves the attachment files, generated documents, snapshots and license state in the folder. |
 
-For daily workflows, see the [user guide](user-guide.md). For installation and project details, see the [project README](../README.md).
+For daily workflows, see the [user guide](user-guide.md). For commercial use beyond operating the desktop app and for the historical 2.0.0 license, see [NextLease licensing](../README.md#trial-and-commercial-licensing).
