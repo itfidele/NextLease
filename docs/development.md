@@ -98,6 +98,35 @@ cargo packager --release
 
 The manifest sets the output directory to `target/release/packages/`. Inspect each package for the desktop app, the current `LICENSE`, and the `licenses/` folder with the historical MIT and third-party notices. Check the transitive dependencies and native libraries shipped for the target and include their required notices. Keep the issuer executable, private signing key, and issuance log outside customer packages. For Windows, supply a Windows icon and sign the installer. For macOS, sign and notarize the app. If an offline packager run reports that it could not detect the configuration, run `cargo metadata --offline --format-version 1` to identify any crate missing from the local cache. [Third-party notices](../licenses/THIRD-PARTY.txt)
 
+### Automatic releases
+
+Every push to `main` runs `.github/workflows/release.yml`. It does four things:
+
+1. Runs `cargo test` on macOS.
+2. Builds the app for macOS (universal: Apple silicon and Intel), Windows x64 and Linux x64.
+3. Packages a `.dmg` and `.zip` for macOS, a `.zip` for Windows and a `.tar.gz` for Linux.
+4. Publishes them with `SHA256SUMS.txt` as a GitHub Release.
+
+The issuer binary and `keys/` are never built or packaged.
+
+| Push | Release tag | Type |
+| --- | --- | --- |
+| First push after `version` in `Cargo.toml` changes | `v2.0.2` | Stable, marked Latest |
+| Any later push on the same version | `v2.0.2-build.<run>` | Prerelease |
+
+To ship a new stable version, raise `version` in `Cargo.toml` and push. Pull requests and other branches run `.github/workflows/ci.yml` instead: tests on macOS and a compile check on Windows and Linux, with no release. You can also start a release by hand from **Actions → Release → Run workflow**.
+
+macOS signing turns on when these repository secrets exist (**Settings → Secrets and variables → Actions**):
+
+| Secret | Value |
+| --- | --- |
+| `APPLE_CERTIFICATE_P12` | Base64 of the Developer ID Application certificate exported as `.p12` (`base64 -i cert.p12 \| pbcopy`) |
+| `APPLE_CERTIFICATE_PASSWORD` | Password of that `.p12` |
+| `APPLE_SIGNING_IDENTITY` | For example `Developer ID Application: Nexttek Solutions LLC (TEAMID)` |
+| `APPLE_ID`, `APPLE_TEAM_ID`, `APPLE_APP_PASSWORD` | Apple account, team ID and app-specific password for notarization |
+
+Without them, the app is ad-hoc signed and macOS asks users to confirm it the first time they open it (Control-click → **Open**). To package locally, run `scripts/package-macos.sh target/release/nextlease 2.0.1 1 2.0.1 dist`.
+
 ### Firm activation
 
 The desktop trial runs for 14 days. The app verifies firm activation keys offline with an embedded Ed25519 public key. Authorized maintainers can build and run tests with that public key. The separate `nextlease-keygen` binary is reserved for the authorized issuer. [License verifier](../src/core/license.rs)

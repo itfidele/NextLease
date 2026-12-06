@@ -1,0 +1,216 @@
+# Builds NextLease for macOS, Windows and Linux on every push to main and
+# publishes a GitHub Release with the installers.
+#
+# Versioning: the first push after `version` in Cargo.toml changes publishes the
+# stable release vX.Y.Z (marked Latest). Later pushes on the same version publish
+# prereleases tagged vX.Y.Z-build.<run>, so every push has downloadable builds.
+#
+# Optional macOS signing and notarization (Settings → Secrets → Actions):
+#   APPLE_CERTIFICATE_P12       base64 of a "Developer ID Application" .p12
+#   APPLE_CERTIFICATE_PASSWORD  password of that .p12
+#   APPLE_SIGNING_IDENTITY      e.g. "Developer ID Application: Nexttek Solutions LLC (TEAMID)"
+#   APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD   (app-specific password) for notarization
+# Without them the macOS app is ad-hoc signed and users confirm it on first open.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    name: Decide version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      label: ${{ steps.v.outputs.label }}
+      tag: ${{ steps.v.outputs.tag }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: v
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          if [ -z "$version" ]; then echo "No version in Cargo.toml" >&2; exit 1; fi
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            label="$version-build.$GITHUB_RUN_NUMBER"; prerelease=true
+          else
+            label="$version"; prerelease=false
+          fi
+          {
+            echo "version=$version"
+            echo "label=$label"
+            echo "tag=v$label"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+          echo "Releasing v$label (prerelease: $prerelease)" >> "$GITHUB_STEP_SUMMARY"
+
+  test:
+    name: Test
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --locked
+
+  macos:
+    name: Build macOS (universal)
+    needs: [version, test]
+    runs-on: macos-14
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      APPLE_CERTIFICATE_P12: ${{ secrets.APPLE_CERTIFICATE_P12 }}
+      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build for Apple silicon and Intel
+        run: |
+          cargo build --release --locked --bin nextlease --target aarch64-apple-darwin
+          cargo build --release --locked --bin nextlease --target x86_64-apple-darwin
+          mkdir -p dist
+          lipo -create -output dist/nextlease \
+            target/aarch64-apple-darwin/release/nextlease \
+            target/x86_64-apple-darwin/release/nextlease
+          lipo -info dist/nextlease
+      - name: Import signing certificate
+        if: env.APPLE_CERTIFICATE_P12 != '' && env.APPLE_SIGNING_IDENTITY != ''
+        run: |
+          keychain_password=$(openssl rand -base64 24)
+          echo "$APPLE_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$keychain_password" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$keychain_password" build.keychain
+          security set-keychain-settings -lut 3600 build.keychain
+          security import "$RUNNER_TEMP/cert.p12" -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" build.keychain
+          rm -f "$RUNNER_TEMP/cert.p12"
+      - name: Package app, zip and disk image
+        run: |
+          if [ -z "$APPLE_CERTIFICATE_P12" ]; then unset APPLE_SIGNING_IDENTITY; fi
+          scripts/package-macos.sh dist/nextlease "${{ needs.version.outputs.version }}" "${{ github.run_number }}" "${{ needs.version.outputs.label }}" dist
+      - name: Notarize and staple
+        if: env.APPLE_CERTIFICATE_P12 != '' && env.APPLE_SIGNING_IDENTITY != '' && env.APPLE_ID != ''
+        run: |
+          dmg="dist/NextLease-${{ needs.version.outputs.label }}-macos-universal.dmg"
+          xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+          xcrun stapler staple "$dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+
+  windows:
+    name: Build Windows (x64)
+    needs: [version, test]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked --bin nextlease
+      - name: Package zip
+        shell: pwsh
+        run: |
+          $label = "${{ needs.version.outputs.label }}"
+          New-Item -ItemType Directory -Force dist/NextLease | Out-Null
+          Copy-Item target/release/nextlease.exe dist/NextLease/NextLease.exe
+          Copy-Item LICENSE dist/NextLease/LICENSE.txt
+          Copy-Item licenses/THIRD-PARTY.txt dist/NextLease/THIRD-PARTY.txt
+          Compress-Archive -Path dist/NextLease -DestinationPath "dist/NextLease-$label-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.zip
+          if-no-files-found: error
+
+  linux:
+    name: Build Linux (x64)
+    needs: [version, test]
+    # The oldest supported runner keeps the glibc requirement low.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system libraries for GPUI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config clang libfontconfig1-dev libfreetype6-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev \
+            libx11-dev libx11-xcb-dev libxcb1-dev libvulkan-dev \
+            libdbus-1-dev libssl-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked --bin nextlease
+      - name: Package tarball
+        run: |
+          label="${{ needs.version.outputs.label }}"
+          mkdir -p "dist/NextLease"
+          install -m 755 target/release/nextlease dist/NextLease/nextlease
+          cp assets/icons/icon-1024.png dist/NextLease/nextlease.png
+          cp LICENSE dist/NextLease/LICENSE.txt
+          cp licenses/THIRD-PARTY.txt dist/NextLease/THIRD-PARTY.txt
+          tar -czf "dist/NextLease-$label-linux-x64.tar.gz" -C dist NextLease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [version, macos, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: NextLease ${{ needs.version.outputs.label }}
+          prerelease: ${{ needs.version.outputs.prerelease == 'true' }}
+          make_latest: ${{ needs.version.outputs.prerelease == 'true' && 'false' || 'true' }}
+          generate_release_notes: true
+          body: |
+            **Downloads**
+            - macOS 11+ (Apple silicon and Intel): `.dmg` (drag NextLease to Applications) or `.zip`
+            - Windows 10/11 x64: `.zip`, then run `NextLease.exe`
+            - Linux x64: `.tar.gz`, then run `./nextlease`
+
+            Every build starts a 14-day evaluation; a firm license key activates it in **Settings → License**.
+            Verify downloads against `SHA256SUMS.txt`.
+          files: dist/*
+          fail_on_unmatched_files: true
