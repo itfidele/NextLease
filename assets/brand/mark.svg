@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F4CF0"/>
+      <stop offset="0.55" stop-color="#3B6FF2"/>
+      <stop offset="1" stop-color="#18B9D6"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#tile)"/>
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#sheen)"/>
+  <!-- Node "N": climbs, crosses, then rises to the next point. -->
+  <polyline points="150,372 150,152 326,328 326,214 372,168" fill="none" stroke="#FFFFFF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="386" cy="154" r="40" fill="#FFFFFF"/>
+    <circle cx="386" cy="154" r="15" fill="#2FA6E0"/>
+</svg>
