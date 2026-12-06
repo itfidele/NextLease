@@ -1,12 +1,36 @@
-# NextLease
+<h1 align="center">
+  <img src="docs/images/nextlease-header-dark.svg" width="100%" alt="NextLease">
+</h1>
 
-NextLease is an offline desktop app for property managers who collect rent, pay vendors, and report to owners. It keeps each unit’s lease, resident ledger, inspections, and work orders together. At month-end, you can trace a rent receipt or repair bill through the bank register to the owner’s statement.
+<p align="center">
+  <strong>Offline property management for independent firms.</strong><br>
+  Track rent, coordinate repairs, and close the month on your own computer.
+</p>
 
-Built by Nexttek Intelligence LLC in Rust with GPUI. The portfolio lives on your computer. The source is available under the [MIT License](LICENSE).
+<p align="center">
+  <a href="Cargo.toml"><img src="https://img.shields.io/badge/version-2.0.0-5965d9" alt="Version 2.0.0"></a>
+  <a href="docs/development.md#build-environment"><img src="https://img.shields.io/badge/Rust-1.100%2B-b45c31" alt="Rust 1.100 or later"></a>
+  <a href="docs/data-and-recovery.md"><img src="https://img.shields.io/badge/storage-local-287b70" alt="Local data storage"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-586171" alt="MIT License"></a>
+</p>
 
-[Run from source](#run-from-source) · [User guide](docs/user-guide.md) · [Accounting and month-end](docs/accounting.md) · [Backups and recovery](docs/data-and-recovery.md)
+<p align="center">
+  <a href="#why-nextlease">Why NextLease</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#run-from-source">Get started</a> ·
+  <a href="docs/user-guide.md">User guide</a> ·
+  <a href="#feedback">Feedback</a>
+</p>
 
-![NextLease in dark mode on macOS, showing the window controls, rent collections, expiring leases, and open work orders for the 12-unit sample portfolio](docs/images/overview.png)
+## Why NextLease
+
+NextLease keeps a unit’s lease, resident ledger, inspections, and work orders together. When an owner asks about a repair on their statement, you can trace the charge back to the vendor bill and its payment in the bank register. Built by Nexttek Intelligence LLC in Rust with GPUI, the app stores the portfolio on your computer. [Accounting and month-end](docs/accounting.md) · [Backups and recovery](docs/data-and-recovery.md)
+
+## Screenshots
+
+![NextLease Overview in dark mode with the macOS window controls, rent collections, expiring leases, and open work orders](docs/images/nextlease-overview-macos-dark.png)
+
+The sample portfolio has 10 of 12 units leased, $8,820 collected this month, and four open work orders. Choose **Open sample portfolio** on first launch to explore these screens.
 
 ## Run from source
 
@@ -41,6 +65,10 @@ cargo test --locked
 ```
 
 The acceptance test follows one portfolio from spreadsheet import to owner statement, then restores its records and a signed lease on a second installation. For a change to calculations or saved data, include a small example that shows the expected result. For a UI change, use the sample portfolio when sharing screenshots. [Acceptance test](tests/acceptance.rs) · [Contributor guide and code map](docs/development.md)
+
+## Feedback
+
+For a bug report, include your operating system, the NextLease version, and the steps to reproduce the issue with the sample portfolio. For a feature request, describe the property-management task you’re trying to complete. [NextLease issues](https://github.com/itfidele/nextlease/issues)
 
 ## License and desktop activation
 

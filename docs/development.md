@@ -69,7 +69,7 @@ NEXTLEASE_DATA_DIR="$PWD/target/readme-portfolio" NEXTLEASE_APPEARANCE=dark \
 cargo run --locked --bin nextlease
 ```
 
-Choose **Open sample portfolio** on first launch and wait for the confirmation to disappear. With NextLease frontmost, press **Shift-Command-4**, press **Space**, then **Option-click** the window. This captures the native red, yellow, and green controls and omits the surrounding shadow. Save the PNG as `docs/images/overview.png`.
+Choose **Open sample portfolio** on first launch and wait for the confirmation to disappear. With NextLease frontmost, press **Shift-Command-4**, press **Space**, then **Option-click** the window. This captures the native red, yellow, and green controls and omits the surrounding shadow. Save the PNG as `docs/images/nextlease-overview-macos-dark.png`.
 
 The optional screenshot tour opens the app, loads sample records, and performs a few transactions. Give it a dedicated portfolio directory. This example runs in a macOS or Linux shell and writes PNGs to `target/doc-screens/`.
 
